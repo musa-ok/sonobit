@@ -1,0 +1,31 @@
+  ARQ  FEC=0 Es/N0= 4 dB  başarı=  0%  süre= 102.6 s  net=   0.0 bit/s
+  ARQ  FEC=0 Es/N0= 5 dB  başarı=  0%  süre= 102.6 s  net=   0.0 bit/s
+  ARQ  FEC=0 Es/N0= 6 dB  başarı=  0%  süre= 102.6 s  net=   0.0 bit/s
+  ARQ  FEC=0 Es/N0= 7 dB  başarı=  0%  süre= 102.6 s  net=   0.0 bit/s
+  ARQ  FEC=0 Es/N0= 8 dB  başarı=  0%  süre= 133.4 s  net=   0.0 bit/s
+  ARQ  FEC=0 Es/N0= 9 dB  başarı=  0%  süre= 187.0 s  net=   0.0 bit/s
+  ARQ  FEC=0 Es/N0=10 dB  başarı=100%  süre= 125.1 s  net=  16.4 bit/s
+  ARQ  FEC=0 Es/N0=11 dB  başarı=100%  süre=  43.5 s  net=  47.1 bit/s
+  ARQ  FEC=0 Es/N0=12 dB  başarı=100%  süre=  33.1 s  net=  62.0 bit/s
+  ARQ  FEC=0 Es/N0=13 dB  başarı=100%  süre=  32.9 s  net=  62.2 bit/s
+  ARQ  FEC=0 Es/N0=14 dB  başarı=100%  süre=  32.4 s  net=  63.3 bit/s
+  ARQ  FEC=0 Es/N0=15 dB  başarı=100%  süre=  32.4 s  net=  63.3 bit/s
+  ARQ  FEC=0 Es/N0=16 dB  başarı=100%  süre=  32.4 s  net=  63.3 bit/s
+  ARQ  FEC=0 Es/N0=17 dB  başarı=100%  süre=  32.4 s  net=  63.3 bit/s
+  ARQ  FEC=0 Es/N0=18 dB  başarı=100%  süre=  32.4 s  net=  63.3 bit/s
+  ARQ  FEC=1 Es/N0= 4 dB  başarı=  0%  süre= 135.0 s  net=   0.0 bit/s
+  ARQ  FEC=1 Es/N0= 5 dB  başarı=  0%  süre= 135.0 s  net=   0.0 bit/s
+  ARQ  FEC=1 Es/N0= 6 dB  başarı=  0%  süre= 135.0 s  net=   0.0 bit/s
+  ARQ  FEC=1 Es/N0= 7 dB  başarı=  0%  süre= 153.6 s  net=   0.0 bit/s
+  ARQ  FEC=1 Es/N0= 8 dB  başarı= 50%  süre= 372.0 s  net=   2.8 bit/s
+  ARQ  FEC=1 Es/N0= 9 dB  başarı=100%  süre=  70.1 s  net=  29.2 bit/s
+  ARQ  FEC=1 Es/N0=10 dB  başarı=100%  süre=  49.1 s  net=  41.7 bit/s
+  ARQ  FEC=1 Es/N0=11 dB  başarı=100%  süre=  46.2 s  net=  44.3 bit/s
+  ARQ  FEC=1 Es/N0=12 dB  başarı=100%  süre=  46.2 s  net=  44.3 bit/s
+  ARQ  FEC=1 Es/N0=13 dB  başarı=100%  süre=  46.2 s  net=  44.3 bit/s
+  ARQ  FEC=1 Es/N0=14 dB  başarı=100%  süre=  46.2 s  net=  44.3 bit/s
+  ARQ  FEC=1 Es/N0=15 dB  başarı=100%  süre=  46.2 s  net=  44.3 bit/s
+  ARQ  FEC=1 Es/N0=16 dB  başarı=100%  süre=  46.2 s  net=  44.3 bit/s
+  ARQ  FEC=1 Es/N0=17 dB  başarı=100%  süre=  46.2 s  net=  44.3 bit/s
+  ARQ  FEC=1 Es/N0=18 dB  başarı=100%  süre=  46.2 s  net=  44.3 bit/s
+./build/amodem bench arq -o results/arq.csv --trials 6  12.51s user 0.51s system 92% cpu 14.050 total

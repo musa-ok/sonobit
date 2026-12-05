@@ -1,0 +1,9 @@
+.DS_Store
+*.zip
+CLAUDE.md
+build/
+*.aux
+*.out
+*.toc
+*.synctex.gz
+docs/**/*.log

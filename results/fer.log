@@ -1,0 +1,69 @@
+  FER  awgn  FEC=0 Es/N0= 2 dB  FER=1.000
+  FER  awgn  FEC=0 Es/N0= 3 dB  FER=1.000
+  FER  awgn  FEC=0 Es/N0= 4 dB  FER=1.000
+  FER  awgn  FEC=0 Es/N0= 5 dB  FER=1.000
+  FER  awgn  FEC=0 Es/N0= 6 dB  FER=1.000
+  FER  awgn  FEC=0 Es/N0= 7 dB  FER=1.000
+  FER  awgn  FEC=0 Es/N0= 8 dB  FER=1.000
+  FER  awgn  FEC=0 Es/N0= 9 dB  FER=0.955
+  FER  awgn  FEC=0 Es/N0=10 dB  FER=0.725
+  FER  awgn  FEC=0 Es/N0=11 dB  FER=0.220
+  FER  awgn  FEC=0 Es/N0=12 dB  FER=0.030
+  FER  awgn  FEC=0 Es/N0=13 dB  FER=0.005
+  FER  awgn  FEC=0 Es/N0=14 dB  FER=0.000
+  FER  awgn  FEC=0 Es/N0=15 dB  FER=0.000
+  FER  awgn  FEC=0 Es/N0=16 dB  FER=0.000
+  FER  awgn  FEC=0 Es/N0=17 dB  FER=0.000
+  FER  awgn  FEC=0 Es/N0=18 dB  FER=0.000
+  FER  awgn  FEC=1 Es/N0= 2 dB  FER=1.000
+  FER  awgn  FEC=1 Es/N0= 3 dB  FER=1.000
+  FER  awgn  FEC=1 Es/N0= 4 dB  FER=1.000
+  FER  awgn  FEC=1 Es/N0= 5 dB  FER=1.000
+  FER  awgn  FEC=1 Es/N0= 6 dB  FER=1.000
+  FER  awgn  FEC=1 Es/N0= 7 dB  FER=0.995
+  FER  awgn  FEC=1 Es/N0= 8 dB  FER=0.845
+  FER  awgn  FEC=1 Es/N0= 9 dB  FER=0.320
+  FER  awgn  FEC=1 Es/N0=10 dB  FER=0.035
+  FER  awgn  FEC=1 Es/N0=11 dB  FER=0.000
+  FER  awgn  FEC=1 Es/N0=12 dB  FER=0.000
+  FER  awgn  FEC=1 Es/N0=13 dB  FER=0.000
+  FER  awgn  FEC=1 Es/N0=14 dB  FER=0.000
+  FER  awgn  FEC=1 Es/N0=15 dB  FER=0.000
+  FER  awgn  FEC=1 Es/N0=16 dB  FER=0.000
+  FER  awgn  FEC=1 Es/N0=17 dB  FER=0.000
+  FER  awgn  FEC=1 Es/N0=18 dB  FER=0.000
+  FER  burst FEC=0 Es/N0= 2 dB  FER=1.000
+  FER  burst FEC=0 Es/N0= 3 dB  FER=1.000
+  FER  burst FEC=0 Es/N0= 4 dB  FER=1.000
+  FER  burst FEC=0 Es/N0= 5 dB  FER=1.000
+  FER  burst FEC=0 Es/N0= 6 dB  FER=1.000
+  FER  burst FEC=0 Es/N0= 7 dB  FER=1.000
+  FER  burst FEC=0 Es/N0= 8 dB  FER=1.000
+  FER  burst FEC=0 Es/N0= 9 dB  FER=0.950
+  FER  burst FEC=0 Es/N0=10 dB  FER=0.700
+  FER  burst FEC=0 Es/N0=11 dB  FER=0.340
+  FER  burst FEC=0 Es/N0=12 dB  FER=0.075
+  FER  burst FEC=0 Es/N0=13 dB  FER=0.045
+  FER  burst FEC=0 Es/N0=14 dB  FER=0.030
+  FER  burst FEC=0 Es/N0=15 dB  FER=0.020
+  FER  burst FEC=0 Es/N0=16 dB  FER=0.030
+  FER  burst FEC=0 Es/N0=17 dB  FER=0.025
+  FER  burst FEC=0 Es/N0=18 dB  FER=0.005
+  FER  burst FEC=1 Es/N0= 2 dB  FER=1.000
+  FER  burst FEC=1 Es/N0= 3 dB  FER=1.000
+  FER  burst FEC=1 Es/N0= 4 dB  FER=1.000
+  FER  burst FEC=1 Es/N0= 5 dB  FER=1.000
+  FER  burst FEC=1 Es/N0= 6 dB  FER=1.000
+  FER  burst FEC=1 Es/N0= 7 dB  FER=1.000
+  FER  burst FEC=1 Es/N0= 8 dB  FER=0.885
+  FER  burst FEC=1 Es/N0= 9 dB  FER=0.330
+  FER  burst FEC=1 Es/N0=10 dB  FER=0.010
+  FER  burst FEC=1 Es/N0=11 dB  FER=0.005
+  FER  burst FEC=1 Es/N0=12 dB  FER=0.000
+  FER  burst FEC=1 Es/N0=13 dB  FER=0.000
+  FER  burst FEC=1 Es/N0=14 dB  FER=0.000
+  FER  burst FEC=1 Es/N0=15 dB  FER=0.000
+  FER  burst FEC=1 Es/N0=16 dB  FER=0.000
+  FER  burst FEC=1 Es/N0=17 dB  FER=0.000
+  FER  burst FEC=1 Es/N0=18 dB  FER=0.000
+./build/amodem bench fer -o results/fer.csv --trials 200  51.35s user 2.17s system 92% cpu 57.655 total

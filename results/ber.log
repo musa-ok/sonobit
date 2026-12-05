@@ -1,0 +1,42 @@
+  BER  M=2  Eb/N0= 0 dB  benzetim=2.99e-01  kuram=3.03e-01
+  BER  M=2  Eb/N0= 1 dB  benzetim=2.68e-01  kuram=2.66e-01
+  BER  M=2  Eb/N0= 2 dB  benzetim=2.21e-01  kuram=2.26e-01
+  BER  M=2  Eb/N0= 3 dB  benzetim=1.88e-01  kuram=1.84e-01
+  BER  M=2  Eb/N0= 4 dB  benzetim=1.47e-01  kuram=1.42e-01
+  BER  M=2  Eb/N0= 5 dB  benzetim=1.02e-01  kuram=1.03e-01
+  BER  M=2  Eb/N0= 6 dB  benzetim=6.95e-02  kuram=6.83e-02
+  BER  M=2  Eb/N0= 7 dB  benzetim=3.95e-02  kuram=4.08e-02
+  BER  M=2  Eb/N0= 8 dB  benzetim=2.20e-02  kuram=2.13e-02
+  BER  M=2  Eb/N0= 9 dB  benzetim=9.55e-03  kuram=9.42e-03
+  BER  M=2  Eb/N0=10 dB  benzetim=3.20e-03  kuram=3.37e-03
+  BER  M=2  Eb/N0=11 dB  benzetim=8.88e-04  kuram=9.23e-04
+  BER  M=2  Eb/N0=12 dB  benzetim=1.70e-04  kuram=1.81e-04
+  BER  M=2  Eb/N0=13 dB  benzetim=2.37e-05  kuram=2.32e-05
+  BER  M=2  Eb/N0=14 dB  benzetim=1.33e-06  kuram=1.76e-06
+  BER  M=2  Eb/N0=15 dB  benzetim=3.33e-07  kuram=6.79e-08
+  BER  M=2  Eb/N0=16 dB  benzetim=0.00e+00  kuram=1.13e-09
+  BER  M=4  Eb/N0= 0 dB  benzetim=2.41e-01  kuram=2.29e-01
+  BER  M=4  Eb/N0= 1 dB  benzetim=1.75e-01  kuram=1.85e-01
+  BER  M=4  Eb/N0= 2 dB  benzetim=1.45e-01  kuram=1.40e-01
+  BER  M=4  Eb/N0= 3 dB  benzetim=9.45e-02  kuram=9.77e-02
+  BER  M=4  Eb/N0= 4 dB  benzetim=6.16e-02  kuram=6.16e-02
+  BER  M=4  Eb/N0= 5 dB  benzetim=3.38e-02  kuram=3.39e-02
+  BER  M=4  Eb/N0= 6 dB  benzetim=1.46e-02  kuram=1.58e-02
+  BER  M=4  Eb/N0= 7 dB  benzetim=6.02e-03  kuram=5.91e-03
+  BER  M=4  Eb/N0= 8 dB  benzetim=1.74e-03  kuram=1.68e-03
+  BER  M=4  Eb/N0= 9 dB  benzetim=3.31e-04  kuram=3.39e-04
+  BER  M=4  Eb/N0=10 dB  benzetim=4.13e-05  kuram=4.44e-05
+  BER  M=4  Eb/N0=11 dB  benzetim=4.33e-06  kuram=3.38e-06
+  BER  M=4  Eb/N0=12 dB  benzetim=3.33e-07  kuram=1.30e-07
+  BER  M=4  Eb/N0=13 dB  benzetim=0.00e+00  kuram=2.16e-09
+  BER  M=16 Eb/N0= 0 dB  benzetim=1.64e-01  kuram=1.75e-01
+  BER  M=16 Eb/N0= 1 dB  benzetim=1.15e-01  kuram=1.22e-01
+  BER  M=16 Eb/N0= 2 dB  benzetim=7.42e-02  kuram=7.47e-02
+  BER  M=16 Eb/N0= 3 dB  benzetim=3.75e-02  kuram=3.89e-02
+  BER  M=16 Eb/N0= 4 dB  benzetim=1.59e-02  kuram=1.63e-02
+  BER  M=16 Eb/N0= 5 dB  benzetim=4.88e-03  kuram=5.13e-03
+  BER  M=16 Eb/N0= 6 dB  benzetim=1.18e-03  kuram=1.13e-03
+  BER  M=16 Eb/N0= 7 dB  benzetim=1.57e-04  kuram=1.58e-04
+  BER  M=16 Eb/N0= 8 dB  benzetim=9.67e-06  kuram=1.25e-05
+  BER  M=16 Eb/N0= 9 dB  benzetim=3.33e-07  kuram=4.94e-07
+  BER  M=16 Eb/N0=10 dB  benzetim=0.00e+00  kuram=8.20e-09

@@ -1,0 +1,420 @@
+% Vize / Proje Önerisi - Veri Haberleşmesi
+% Derleme: tectonic oneri.tex   (veya Overleaf: XeLaTeX ya da pdfLaTeX)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{newtxtext,newtxmath}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+    ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \usepackage{unicode-math}
+  \setmathfont{texgyretermes-math.otf}
+\fi
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,float}
+\usepackage{titlesec}
+\usepackage[font=normalsize,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.multipart,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\emergencystretch}{2em}
+
+\titleformat{\section}{\fontsize{13}{15}\bfseries\scshape}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titleformat{\subsection}{\fontsize{11.5}{13}\bfseries}{\thesubsection.}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+
+% pgfplots: tek bir sütun değerine göre süzme
+\pgfplotsset{
+  only if/.style 2 args={x filter/.append code={
+    \edef\tmpa{\thisrow{#1}}\edef\tmpb{#2}\ifx\tmpa\tmpb\else\def\pgfmathresult{inf}\fi}},
+}
+
+\tikzset{
+  >={Stealth[length=2mm]},
+  blk/.style={draw,rounded corners=1.5pt,minimum height=5.5mm,align=center,font=\footnotesize,fill=white},
+  lay/.style={draw,text width=46mm,minimum height=6mm,align=center,font=\footnotesize,fill=gray!8},
+  fld/.style={draw,minimum height=7mm,align=center,font=\scriptsize,inner sep=1.5pt},
+  uc/.style={draw,ellipse,minimum width=27mm,minimum height=6.5mm,align=center,font=\scriptsize,inner sep=1pt},
+  act/.style={draw,rounded corners=5pt,align=center,font=\scriptsize,minimum height=5.5mm,fill=gray!8,inner sep=2pt},
+  dec/.style={draw,diamond,aspect=2.6,align=center,font=\scriptsize,inner sep=0.5pt},
+  msg/.style={->,font=\scriptsize},
+  actor/.pic={\draw (0,0.30) circle (0.075); \draw (0,0.225)--(0,0.07) (-0.11,0.17)--(0.11,0.17)
+              (0,0.07)--(-0.08,-0.08) (0,0.07)--(0.08,-0.08);},
+}
+
+\begin{document}
+
+% ---------------- Başlık ----------------
+\begin{center}
+  {\fontsize{19}{23}\selectfont\bfseries\scshape Ses Dalgaları Üzerinden Güvenilir Veri Aktarımı:\\[2pt]
+   M-FSK Tabanlı Akustik Modem}\\[14pt]
+  {\fontsize{13}{15}\selectfont Musa Ok$^{1}$}\\[5pt]
+  {\fontsize{11}{13}\selectfont $^{1}$\textit{Bilgisayar Mühendisliği Bölümü, İstanbul Arel Üniversitesi, (Öğrenci No: 240309005)}}
+\end{center}
+\vspace{2pt}
+
+{\fontsize{13}{15}\selectfont\bfseries\itshape\scshape Özet (Abstract)}\\[2pt]
+{\small\itshape
+Bu proje, ek donanım ya da ağ altyapısı kullanmadan, yalnızca iki dizüstü bilgisayarın hoparlör ve mikrofonu
+aracılığıyla güvenilir veri aktaran bir akustik modemin C dilinde tasarlanmasını ve gerçeklenmesini önermektedir.
+Fiziksel katmanda sürekli fazlı M-FSK ($M=2,4,16$) modülasyonu, alıcıda ise Goertzel algoritmasına dayanan uyumsuz
+(noncoherent) ton sezimi kullanılmaktadır. Ortak saati olmayan iki cihaz arasındaki sembol zamanlaması, paralel
+çalışan çok fazlı bir senkron arayıcı ve 32 bitlik CCSDS senkron kelimesi ile kurtarılmaktadır. Veri bağı katmanında
+CRC-8/CRC-32 ile hata sezimi, genişletilmiş Hamming(8,4) kodu ve 8$\times$8 bit serpiştirici ile ileri hata
+düzeltme, Durdur-ve-Bekle ARQ ile de uçtan uca hatasız dosya aktarımı sağlanmaktadır. Sistem; AWGN, darbe gürültüsü
+ve yankı içeren bir kanal benzeticisi üzerinde ve gerçek oda koşullarında değerlendirilecektir. Ön benzetim
+sonuçlarında demodülatörün bit hata oranı kuramsal uyumsuz M-FSK eğrisiyle örtüşmekte, FEC yaklaşık 2~dB kazanç
+sağlamakta ve 10~dB altındaki işaret-gürültü oranlarında aktarımı yalnızca FEC'li yapılandırma tamamlayabilmektedir.}
+
+{\fontsize{11}{13}\selectfont\bfseries\itshape Anahtar Kelimeler:} {\small\itshape akustik modem, M-FSK,
+Goertzel algoritması, Hamming kodu, CRC, serpiştirme, Durdur-ve-Bekle ARQ.}
+
+% ---------------- 1 ----------------
+\section{Giriş (Introduction)}
+Cihazlar arası veri aktarımında genellikle Wi-Fi, Bluetooth veya kablo kullanılır; ancak eşleştirme, ağa erişimi
+olmayan (air-gapped) sistemler veya hiçbir telsiz donanımı bulunmayan gömülü cihazlar söz konusu olduğunda her cihazda
+zaten bulunan hoparlör ve mikrofon çekici bir alternatif kanaldır. Hava, telefon hattından çok daha zorlu bir
+ortamdır: hoparlör/mikrofon frekans yanıtı düz değildir, oda yankısı semboller arası girişime yol açar, ortam
+gürültüsü (konuşma, el çırpma, kapı çarpması) ani hata patlamaları üretir ve iki cihazın örnekleme saatleri ortak
+değildir. Bu projede, Veri Haberleşmesi dersinin temel konuları olan \emph{modülasyon, senkronizasyon, çerçeveleme,
+hata sezimi/düzeltimi ve akış/hata denetimi} tek bir çalışan sistemde birleştirilerek bu sorunlara karşı dayanıklı
+bir akustik modem geliştirilecektir. Çözüm katmanlı bir yapıdadır: M-FSK fiziksel katmanı, FEC ve CRC içeren bir
+çerçeveleme katmanı ve Durdur-ve-Bekle ARQ protokolü. Belgenin devamında ilgili çalışmalar (Bölüm~2), proje özeti
+ve değerlendirme yöntemi (Bölüm~3), mimari, takvim ve zorluklar (Bölüm~4) ve sonuç (Bölüm~5) sunulmaktadır.
+
+% ---------------- 2 ----------------
+\section{İlgili Çalışmalar (Related Work)}
+Ses bandında FSK ile veri aktarımı, telefon hattı modemlerinin temelidir: 300~bit/s Bell~103 ve 1200~bit/s Bell~202
+modemleri iki tonlu FSK kullanmış, ilk modemler ahizeye takılan akustik bağlayıcılarla çalışmıştır
+\cite{forouzan,stallings}. Havada akustik iletişim ise yaygın bilişim bağlamında Lopes ve Aguiar tarafından
+incelenmiş ve düşük hızlı, insan kulağına rahatsız etmeyen modem tasarımları önerilmiştir \cite{lopes}.
+Dhwani \cite{dhwani} akıllı telefonlar arasında akustik NFC benzeri güvenli bir kanal kurmuş; Hanspach ve Goetz
+\cite{hanspach} dizüstü bilgisayarların ses donanımıyla metrelerce mesafede gizli bir ağ oluşturulabileceğini
+göstermiştir. Açık kaynak tarafında \emph{ggwave} \cite{ggwave} çok tonlu FSK ve Reed--Solomon kodu ile kısa mesaj
+aktarır; \emph{minimodem} \cite{minimodem} ise Bell~103/202 uyumlu tek yönlü yazılım modemidir. Bu araçlar ya yalnızca
+kısa ve tek yönlü mesajları hedeflemekte ya da yeniden iletim (ARQ) içermemektedir. Literatürdeki temel açık
+sorunlar şunlardır: (i) yankı ve semboller arası girişim, (ii) ortak saat olmadan sembol zamanlamasının
+kurtarılması, (iii) ani gürültü patlamalarına karşı dayanıklılık, (iv) yarı çift yönlü akustik kanalda ARQ dönüş
+süresinin net veri hızını düşürmesi. Bu proje, söz konusu sorunları ölçülebilir deneylerle ele alan, FEC ile ARQ'yu
+birleştiren (hibrit ARQ) eğitsel ve şeffaf bir gerçekleme sunmayı amaçlamaktadır.
+
+% ---------------- 3 ----------------
+\section{Proje Özeti (Project Summary)}
+Proje sonunda iki bilgisayar arasında \textbf{dosya veya metin mesajını ses dalgalarıyla, bit düzeyinde hatasız}
+aktaran bir komut satırı uygulaması (\texttt{amodem}) üretilecektir. Uygulamanın her satırı C dilinde (C11) yazılacak,
+ses giriş/çıkışı için yalnızca platformdan bağımsız PortAudio kütüphanesi \cite{portaudio} kullanılacaktır.
+Veri olarak rastgele üretilen ikili dosyalar ve metin mesajları kullanılacak; gerçek ortam verisi, uygulamanın
+farklı mesafe ve gürültü koşullarında yaptığı aktarımlardan ve WAV kayıtlarından toplanacaktır.
+
+\textbf{Yöntem.} Verici, $k$ numaralı sembol için $s(t)=A\sin(2\pi f_k t+\phi)$, $f_k=f_0+k\,\Delta f$ tonunu
+sürekli fazla üretir (varsayılan: $M=4$, 100~baud, $f_0=1500$~Hz, $\Delta f=200$~Hz). Tonlar $1/T$'nin tam
+katlarında seçildiğinden dikgendir; alıcı her sembol penceresinde $M$ adet Goertzel süzgeci \cite{goertzel} ile ton
+enerjilerini hesaplayıp en büyüğünü seçer. Bu uyumsuz sezicinin bit hata olasılığı kuramsal olarak
+\[ P_b=\frac{M/2}{M-1}\sum_{k=1}^{M-1}\frac{(-1)^{k+1}}{k+1}\binom{M-1}{k}\exp\!\left(-\frac{k}{k+1}\frac{E_s}{N_0}\right) \]
+ile verilir \cite{proakis}. Sembol sınırı bilinmediği için alıcı $P=8$ zamanlama hipotezini paralel izler ve
+\texttt{0x1ACFFC1D} senkron kelimesini \cite{ccsds} en çok 2 bit hatayla yakalayan faz çerçeveyi okur. Başlık
+CRC-8, gövde CRC-32 \cite{peterson} ile korunur; genişletilmiş Hamming(8,4) kodu \cite{hamming,lin} tek bit hatayı
+düzeltir, çift hatayı sezer. 8$\times$8 bit serpiştirici, bir M-FSK sembol hatasının bozduğu bitleri ve gürültü
+patlamalarını farklı kod kelimelerine dağıtır. Durdur-ve-Bekle ARQ \cite{tanenbaum} sıra numarası, ACK ve zaman aşımı
+ile kayıp çerçeveleri yeniden iletir.
+
+\textbf{Değerlendirme.} (1) $E_b/N_0$'a karşı BER: benzetim ile kuramsal eğrinin karşılaştırılması ($M=2,4,16$);
+(2) AWGN ve darbe gürültüsü altında FEC açık/kapalı çerçeve hata oranı (FER) ve sezilemeyen hata sayısı;
+(3) ARQ ile dosya aktarımında net veri hızı (goodput) ve yeniden iletim sayısı; (4) gerçek odada 0,25--3~m mesafe,
+sessiz/konuşmalı ortam ve farklı $M$/baud değerleri için başarı oranı ve net hız. Ön çalışmada benzetici ve
+prototip gerçeklenmiştir; Şekil~\ref{fig:sonuc}(a) benzetim sonuçlarının kuramla örtüştüğünü, (b) ise FEC'in düşük
+SNR'de aktarımı mümkün kıldığını, yüksek SNR'de ise kod fazlalığı nedeniyle hızı düşürdüğünü göstermektedir. Bu
+sonuçlar projenin dönem sonuna kadar tamamlanabileceğine dair güçlü bir kanıttır.
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=\linewidth,height=52mm,xlabel={$E_b/N_0$ (dB)},ylabel={BER},
+  xmin=0,xmax=14,ymin=1e-6,ymax=0.5,grid=both,grid style={gray!20},
+  legend style={font=\scriptsize,at={(0.02,0.02)},anchor=south west,cells={anchor=west}},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},unbounded coords=discard]
+\addplot[black,mark=o,mark size=1.6pt,only marks,only if={m}{2}] table[x=ebn0_db,y=ber_sim,col sep=comma]{data/ber.csv};
+\addplot[black,mark=square,mark size=1.6pt,only marks,only if={m}{4}] table[x=ebn0_db,y=ber_sim,col sep=comma]{data/ber.csv};
+\addplot[black,mark=triangle,mark size=2pt,only marks,only if={m}{16}] table[x=ebn0_db,y=ber_sim,col sep=comma]{data/ber.csv};
+\addplot[black,thin,only if={m}{2}] table[x=ebn0_db,y=ber_theory,col sep=comma]{data/ber.csv};
+\addplot[black,thin,dashed,only if={m}{4}] table[x=ebn0_db,y=ber_theory,col sep=comma]{data/ber.csv};
+\addplot[black,thin,dotted,only if={m}{16}] table[x=ebn0_db,y=ber_theory,col sep=comma]{data/ber.csv};
+\legend{2-FSK benz.,4-FSK benz.,16-FSK benz.,kuram}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{BER: benzetim (işaret) ve kuram (çizgi)}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=52mm,xlabel={$E_s/N_0$ (dB)},ylabel={Net hız (bit/s)},
+  xmin=7,xmax=16,ymin=0,ymax=70,grid=both,grid style={gray!20},
+  legend style={font=\scriptsize,at={(0.98,0.02)},anchor=south east},
+  tick label style={font=\scriptsize},label style={font=\footnotesize}]
+\addplot[black,mark=*,mark size=1.4pt,only if={fec}{0}] table[x=esn0_db,y=goodput_bps,col sep=comma]{data/arq.csv};
+\addplot[black,dashed,mark=square*,mark size=1.4pt,only if={fec}{1}] table[x=esn0_db,y=goodput_bps,col sep=comma]{data/arq.csv};
+\legend{FEC yok,{Hamming(8{,}4) FEC}}
+\end{axis}
+\end{tikzpicture}
+\caption{256 baytlık dosya aktarımında net hız}
+\end{subfigure}
+\caption{Ön benzetim sonuçları (4-FSK, 100 baud, 32 bayt/çerçeve).}
+\label{fig:sonuc}
+\end{figure}
+
+% ---------------- 4 ----------------
+\section{Proje Detayları (Project Details)}
+
+\subsection{Teslim Edilecekler (Deliverables)}
+\begin{itemize}
+  \item \textbf{amodem uygulaması (C11 + PortAudio):} \texttt{send}/\texttt{recv} (hoparlör--mikrofon üzerinden
+        ARQ'lu dosya ve mesaj aktarımı), \texttt{listen} (çerçeve izleme), \texttt{encode}/\texttt{decode}
+        (WAV dosyası üzerinden çevrim dışı iletim; telefonla kaydedilen sesler de çözülebilir).
+        Modülasyon derecesi, baud hızı, ton frekansları ve FEC komut satırından ayarlanabilir.
+  \item \textbf{Kanal benzeticisi ve ölçüm aracı:} AWGN, darbe gürültüsü ve yankı modelleri;
+        \texttt{bench ber|fer|arq} komutları ile CSV biçiminde tekrarlanabilir deney sonuçları.
+  \item \textbf{Birim ve uçtan uca testler:} CRC test vektörleri, Hamming kodunun tüm 1 ve 2 bitlik hata
+        örüntüleri, çerçeve, modem ve ARQ testleri.
+  \item \textbf{Final raporu ve sunum:} gerçek ortam deney sonuçları, grafikler ve canlı demo videosu.
+  \item \textbf{İsteğe bağlı:} Seçmeli Tekrar ARQ, ses dışı (17--19~kHz) taşıyıcılar, uyarlamalı baud seçimi.
+\end{itemize}
+
+\subsection{Zaman Çizelgesi (Timeline)}
+\begin{table}[H]
+\centering
+\caption{Proje takvimi.}
+\label{tab:takvim}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Hafta} & \textbf{Tarih} & \textbf{İş paketi} \\
+\midrule
+6--7   & 19 Eki -- 6 Kas    & Literatür, tasarım, ön prototip ve benzetici; \textbf{öneri raporu (6 Kasım)} \\
+8--9   & 9 -- 22 Kas        & Fiziksel katmanın iyileştirilmesi: yankı koruma aralığı, farklı $M$ ve baud değerleri \\
+10--11 & 23 Kas -- 6 Ara    & Çerçeveleme, FEC ve ARQ'nun canlı ses donanımında doğrulanması, parametre ayarı \\
+12--13 & 7 -- 20 Ara        & Gerçek ortam deneyleri: mesafe, gürültü, cihaz çeşitliliği; sonuçların toplanması \\
+14--15 & 21 Ara -- 3 Oca    & İsteğe bağlı özellikler, final raporu, demo videosu ve sunum \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Mimari ve Ortam (Architecture and Environment)}
+Sistem, OSI modeline benzer katmanlı bir yapıdadır (Şekil~\ref{fig:mimari}). Her katman ayrı bir C modülüdür:
+\texttt{modem.c} (CPFSK modülatör, Goertzel bankası, çok fazlı demodülatör), \texttt{fec.c} (Hamming(8,4),
+serpiştirici), \texttt{crc.c}, \texttt{frame.c}, \texttt{arq.c} (donanımdan bağımsız gönderici/alıcı durum
+makineleri), \texttt{audio.c} (PortAudio), \texttt{wav.c}, \texttt{channel.c} ve \texttt{bench.c}. ARQ durum
+makineleri ses donanımından bağımsız olduğu için aynı kod hem canlı aktarımda hem de benzeticide çalışır.
+Çerçeve yapısı Şekil~\ref{fig:cerceve}'te, kullanım senaryoları Şekil~\ref{fig:usecase}'te, ARQ etkileşimi
+Şekil~\ref{fig:seq}'te ve alıcı akışı Şekil~\ref{fig:akis}'da verilmiştir.
+\textbf{Ortam:} macOS/Linux, Clang/GCC, GNU Make, PortAudio~19; donanım olarak iki dizüstü bilgisayarın dahili
+hoparlör ve mikrofonları (ve bir akıllı telefon kaydedicisi); raporlama için \LaTeX/TikZ.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=0.8mm]
+  \node[lay] (a1) {Uygulama: dosya / metin};
+  \node[lay,below=of a1] (a2) {Durdur-ve-Bekle ARQ};
+  \node[lay,below=of a2] (a3) {Çerçeve: başlık, CRC-8/32};
+  \node[lay,below=of a3] (a4) {FEC: Hamming(8,4) + serpiştirme};
+  \node[lay,below=of a4] (a5) {Fiziksel: önsöz, senkron, CPFSK};
+  \node[lay,below=of a5,fill=white] (a6) {PortAudio $\rightarrow$ hoparlör};
+  \node[font=\footnotesize\bfseries,above=1mm of a1] {Gönderici};
+
+  \node[lay,right=34mm of a1] (b1) {Uygulama: dosyayı yaz};
+  \node[lay,below=of b1] (b2) {Durdur-ve-Bekle ARQ};
+  \node[lay,below=of b2] (b3) {Çerçeve: CRC denetimi};
+  \node[lay,below=of b3] (b4) {Serpiştirme çöz + Hamming};
+  \node[lay,below=of b4] (b5) {Goertzel + çok fazlı senkron};
+  \node[lay,below=of b5,fill=white] (b6) {mikrofon $\rightarrow$ PortAudio};
+  \node[font=\footnotesize\bfseries,above=1mm of b1] {Alıcı};
+
+  \draw[->,thick] ($(a1.west)+(-2.5mm,0)$) -- node[left,font=\scriptsize,align=right]{kodlama\\yönü} ($(a6.west)+(-2.5mm,0)$);
+  \draw[->,thick] ($(b6.east)+(2.5mm,0)$) -- node[right,font=\scriptsize,align=left]{çözme\\yönü} ($(b1.east)+(2.5mm,0)$);
+  \draw[->,very thick] (a6.east) -- node[above,font=\scriptsize]{akustik kanal}
+        node[below,font=\scriptsize,align=center]{gürültü, yankı} (b6.west);
+  \draw[->,dashed] (b2.west) -- node[above,font=\scriptsize]{ACK} (a2.east);
+\end{tikzpicture}
+\caption{Katmanlı sistem mimarisi ve veri akışı.}
+\label{fig:mimari}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1mm]
+  \node[fld,minimum width=22mm,fill=gray!15] (p) {Önsöz\\24 sembol};
+  \node[fld,minimum width=24mm,fill=gray!15,right=0pt of p] (s) {Senkron\\\texttt{0x1ACFFC1D}};
+  \node[fld,minimum width=14mm,right=0pt of s] (h0) {Tip|Bayrak\\4+4 bit};
+  \node[fld,minimum width=10mm,right=0pt of h0] (h1) {Sıra\\8 bit};
+  \node[fld,minimum width=12mm,right=0pt of h1] (h2) {Uzunluk\\8 bit};
+  \node[fld,minimum width=11mm,right=0pt of h2] (h3) {CRC-8};
+  \node[fld,minimum width=28mm,right=0pt of h3] (y) {Yük\\0--255 bayt};
+  \node[fld,minimum width=13mm,right=0pt of y] (c) {CRC-32};
+  \node[fld,minimum width=11mm,fill=gray!15,right=0pt of c] (t) {Kuyruk};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror}] ([yshift=-1mm]h0.south west) -- ([yshift=-1mm]h3.south east)
+     node[midway,below=4pt,font=\scriptsize,align=center]{Başlık: her zaman Hamming(8,4)\\+ serpiştirme $\rightarrow$ 8 bayt};
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror}] ([yshift=-1mm]y.south west) -- ([yshift=-1mm]c.south east)
+     node[midway,below=4pt,font=\scriptsize,align=center]{Gövde: FEC bayrağı açıksa\\Hamming(8,4) + serpiştirme};
+\end{tikzpicture}
+\caption{Havadaki çerçeve yapısı (CRC-32 başlık ve yükü kapsar).}
+\label{fig:cerceve}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{minipage}[b]{0.43\textwidth}\centering
+\begin{tikzpicture}
+  \node[draw,minimum width=36mm,minimum height=46mm] (sys) {};
+  \node[font=\scriptsize\bfseries,anchor=north] at (sys.north) {amodem};
+  \node[uc] (u1) at ($(sys.north)+(0,-9mm)$) {Dosya/mesaj gönder};
+  \node[uc,below=1.6mm of u1] (u2) {Dosya/mesaj al};
+  \node[uc,below=1.6mm of u2] (u3) {WAV kodla / çöz};
+  \node[uc,below=1.6mm of u3] (u4) {Çerçeveleri dinle};
+  \node[uc,below=1.6mm of u4] (u5) {Performans deneyi};
+  \pic at ($(sys.west)+(-10mm,8mm)$) {actor}; \node[font=\scriptsize] (g) at ($(sys.west)+(-10mm,5mm)$) {Gönderen};
+  \pic at ($(sys.east)+(10mm,8mm)$) {actor};  \node[font=\scriptsize] (r) at ($(sys.east)+(10mm,5mm)$) {Alan};
+  \pic at ($(sys.west)+(-10mm,-12mm)$) {actor}; \node[font=\scriptsize] (e) at ($(sys.west)+(-10mm,-15mm)$) {Araştırmacı};
+  \draw (g) -- (u1.west); \draw (g) -- (u3.west);
+  \draw (r) -- (u2.east); \draw (r) -- (u4.east); \draw (r) -- (u3.east);
+  \draw (e) -- (u5.west);
+\end{tikzpicture}
+\caption{Kullanım senaryosu diyagramı.}
+\label{fig:usecase}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.54\textwidth}\centering
+\begin{tikzpicture}[yscale=0.92]
+  \node[blk] (S) at (0,0) {Gönderici};
+  \node[blk] (R) at (5.2,0) {Alıcı};
+  \draw[gray] (S) -- (0,-4.75); \draw[gray] (R) -- (5.2,-4.75);
+  \draw[msg] (0,-0.55) -- node[above,sloped]{START(0): boyut, ad} (5.2,-0.85);
+  \draw[msg] (5.2,-1.0) -- node[above,sloped]{ACK(0)} (0,-1.3);
+  \draw[msg] (0,-1.55) -- node[above,sloped]{DATA(1)} (3.2,-1.73);
+  \node[font=\footnotesize,text=black] at (3.35,-1.74) {$\times$};
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror}] (-0.12,-1.6) -- node[left=2pt,font=\scriptsize,align=right]{zaman\\aşımı} (-0.12,-2.35);
+  \draw[msg] (0,-2.4) -- node[above,sloped]{DATA(1) yeniden} (5.2,-2.7);
+  \draw[msg] (5.2,-2.85) -- node[above,sloped]{ACK(1)} (0,-3.15);
+  \node[font=\scriptsize] at (2.6,-3.4) {$\vdots$};
+  \draw[msg] (0,-3.75) -- node[above,sloped]{DATA($k$, SON)} (5.2,-4.05);
+  \draw[msg] (5.2,-4.2) -- node[above,sloped]{ACK($k$)} (0,-4.5);
+\end{tikzpicture}
+\caption{Durdur-ve-Bekle ARQ sıra diyagramı.}
+\label{fig:seq}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+  \node[act] (n1) at (0,0)    {Mikrofon\\örnekleri};
+  \node[act] (n2) at (2.6,0)  {Her $N/P$ örnekte\\Goertzel ($M$ ton)};
+  \node[act] (n3) at (5.3,0)  {En güçlü ton\\$\rightarrow \log_2 M$ bit};
+  \node[dec] (d1) at (8.3,0)  {Senkron\\$\le$2 hata?};
+  \node[act] (n4) at (11.3,0) {Başlık (8 B) oku:\\Hamming + CRC-8};
+  \node[dec] (d2) at (11.3,-1.55) {Başlık\\geçerli?};
+  \node[act] (n5) at (8.3,-1.55)  {Gövdeyi oku:\\Hamming, CRC-32};
+  \node[dec] (d3) at (5.5,-1.55)  {CRC-32\\doğru?};
+  \node[act] (n6) at (2.4,-1.55)  {Çerçeveyi ARQ'ya\\teslim et, ACK};
+  \draw[->] (n1) -- (n2); \draw[->] (n2) -- (n3); \draw[->] (n3) -- (d1);
+  \draw[->] (d1) -- node[above,font=\scriptsize]{evet} (n4);
+  \draw[->] (d1.north) -- ++(0,3mm) -| node[pos=0.25,above,font=\scriptsize]{hayır: sonraki sembol} (n2.north);
+  \draw[->] (n4) -- (d2);
+  \draw[->] (d2) -- node[above,font=\scriptsize]{evet} (n5);
+  \draw[->] (n5) -- (d3);
+  \draw[->] (d3) -- node[above,font=\scriptsize]{evet} (n6);
+  \draw[->] (n6.west) -| (n1.south);
+  \draw (d2.south) -- ++(0,-2.5mm) coordinate (b2);
+  \draw (d3.south) -- ++(0,-2.5mm);
+  \draw[->] (b2) -- node[below,font=\scriptsize]{hayır: faz sıfırlanır, senkron aramaya dönülür} (-1.3,|-b2) |- (n1.west);
+\end{tikzpicture}
+\caption{Alıcı aksiyon (akış) diyagramı; $P=8$ zamanlama fazının her biri bu akışı bağımsız yürütür.}
+\label{fig:akis}
+\end{figure}
+
+\subsection{Uygulama Sorunları ve Zorluklar (Implementation Issues and Challenges)}
+\textbf{Senkronizasyon:} Gönderici ve alıcının ses kartı saatleri ortak değildir ve çerçevenin ne zaman başlayacağı
+bilinmez. Tek bir zamanlama tahmini yerine $P$ paralel faz izlenmekte, en kötü zamanlama hatası $T/2P$ ile
+sınırlanmaktadır. Ancak bu yöntemin hesap yükü $P$ ile doğru orantılıdır ve gerçek zamanlı çalışma için
+optimize edilmelidir. \textbf{Yankı ve frekans yanıtı:} Oda yankısı önceki sembolün enerjisini sonraki pencereye
+taşır; bunun için sembol başının bir kısmını yok sayan ayarlanabilir bir koruma aralığı eklenmiştir ve etkisi gerçek
+ortamda ölçülecektir. Ucuz hoparlörlerin düşük frekanslardaki zayıflığı nedeniyle tonlar 1,5--4,5~kHz bandında
+tutulmuştur. \textbf{Patlama hataları:} Bir 4-FSK sembol hatası aynı bayttaki iki biti birlikte bozar; serpiştirme
+olmadan Hamming(8,4) bu hatayı düzeltemez. 8$\times$8 bit serpiştirici, 8 bite kadar ardışık hatayı farklı kod
+kelimelerine dağıtır. \textbf{Yarı çift yönlü çalışma:} Cihaz kendi sesini duymamalıdır; çalma süresince ve ardından
+150~ms boyunca mikrofon susturulmaktadır. ARQ'nun dönüş süresi ve zaman aşımı değeri net hızı doğrudan etkilediği için
+deneysel olarak ayarlanacaktır. \textbf{Özgünlük:} Proje hazır bir modem kütüphanesine dayanmamakta; modülasyondan
+ARQ'ya kadar tüm katmanları sıfırdan, test edilebilir modüller halinde gerçeklemekte ve benzetim ile gerçek ortam
+sonuçlarını kuramla karşılaştırmaktadır.
+
+\subsection{Proje Üyesi, Rolü ve Görevleri (Project Members, Their Roles and Tasks)}
+\begin{table}[H]
+\centering
+\caption{Proje üyesi, rolü ve sorumlulukları.}
+\label{tab:uye}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Üye} & \textbf{Rol} & \textbf{Sorumluluklar ve görevler} \\
+\midrule
+Musa Ok & Proje sahibi (bireysel) & Analiz ve tasarım, tüm katmanların C ile gerçeklenmesi, kanal benzeticisi,
+birim testleri, gerçek ortam deneyleri, öneri ve final raporu, sunum \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------- 5 ----------------
+\section{Sonuç (Conclusion)}
+Bu öneride, yalnızca hoparlör ve mikrofon kullanarak iki bilgisayar arasında güvenilir veri aktaran, M-FSK
+modülasyonu, Goertzel tabanlı uyumsuz sezim, çok fazlı senkronizasyon, CRC, Hamming(8,4) + serpiştirme ve
+Durdur-ve-Bekle ARQ içeren bir akustik modem sunulmuştur. Proje, dersin fiziksel katmandan veri bağı katmanına kadar
+olan konularını çalışan ve ölçülebilen bir sistemde birleştirmektedir. Beklenen katkılar; kuramla doğrulanmış bir
+demodülatör, FEC ile ARQ arasındaki hız/güvenilirlik ödünleşiminin nicel analizi ve gerçek oda koşullarında mesafe ve
+gürültüye göre başarım ölçümleridir.
+
+% ---------------- 6 ----------------
+\section{Kaynaklar (References)}
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}
+\bibitem{forouzan} B. A. Forouzan, \textit{Data Communications and Networking}, 5th ed., McGraw-Hill, 2013.
+\bibitem{stallings} W. Stallings, \textit{Data and Computer Communications}, 10th ed., Pearson, 2014.
+\bibitem{lopes} C. V. Lopes and P. M. Q. Aguiar, ``Acoustic modems for ubiquitous computing,''
+  \textit{IEEE Pervasive Computing}, vol. 2, no. 3, pp. 62--71, 2003.
+\bibitem{dhwani} R. Nandakumar, K. K. Chintalapudi, V. Padmanabhan, and R. Venkatesan, ``Dhwani: Secure
+  peer-to-peer acoustic NFC,'' in \textit{Proc. ACM SIGCOMM}, 2013, pp. 63--74.
+\bibitem{hanspach} M. Hanspach and M. Goetz, ``On covert acoustical mesh networks in air,''
+  \textit{Journal of Communications}, vol. 8, no. 11, pp. 758--767, 2013.
+\bibitem{ggwave} G. Gerganov, \textit{ggwave: Tiny data-over-sound library}, \url{https://github.com/ggerganov/ggwave}.
+\bibitem{minimodem} K. Mostafa, \textit{minimodem: general-purpose software audio FSK modem},
+  \url{http://www.whence.com/minimodem/}.
+\bibitem{portaudio} PortAudio, \textit{Portable Cross-platform Audio I/O Library}, \url{http://www.portaudio.com}.
+\bibitem{goertzel} G. Goertzel, ``An algorithm for the evaluation of finite trigonometric series,''
+  \textit{The American Mathematical Monthly}, vol. 65, no. 1, pp. 34--35, 1958.
+\bibitem{proakis} J. G. Proakis and M. Salehi, \textit{Digital Communications}, 5th ed., McGraw-Hill, 2008.
+\bibitem{ccsds} CCSDS, \textit{TM Synchronization and Channel Coding}, Recommended Standard CCSDS 131.0-B-3,
+  Blue Book, 2017.
+\bibitem{peterson} W. W. Peterson and D. T. Brown, ``Cyclic codes for error detection,''
+  \textit{Proceedings of the IRE}, vol. 49, no. 1, pp. 228--235, 1961.
+\bibitem{hamming} R. W. Hamming, ``Error detecting and error correcting codes,''
+  \textit{Bell System Technical Journal}, vol. 29, no. 2, pp. 147--160, 1950.
+\bibitem{lin} S. Lin and D. J. Costello, \textit{Error Control Coding}, 2nd ed., Pearson Prentice Hall, 2004.
+\bibitem{tanenbaum} A. S. Tanenbaum and D. J. Wetherall, \textit{Computer Networks}, 5th ed., Pearson, 2011.
+\end{thebibliography}
+
+\end{document}

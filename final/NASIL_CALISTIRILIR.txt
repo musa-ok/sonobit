@@ -1,0 +1,93 @@
+AMODEM - SES DALGALARIYLA GUVENILIR VERI AKTARIMI
+Musa Ok - 240309005 - Veri Haberlesmesi Final Projesi
+==================================================================
+
+Iki bilgisayar arasinda yalnizca hoparlor ve mikrofon kullanarak dosya/mesaj
+aktaran akustik modem. Tum kod C (C11) ile yazilmistir; ses giris/cikisi icin
+yalnizca PortAudio kutuphanesi kullanilir.
+
+
+1) GEREKSINIMLER
+------------------------------------------------------------------
+- C derleyicisi (clang veya gcc) ve make
+- PortAudio (yalnizca canli hoparlor/mikrofon modu icin)
+
+  macOS : brew install portaudio
+  Linux : sudo apt install build-essential pkg-config portaudio19-dev
+  Windows: WSL (Ubuntu) icinde Linux adimlarini izleyin.
+
+PortAudio kurulamazsa program ses destegi olmadan da derlenebilir (bkz. 2).
+Bu durumda WAV dosyasi modlari, testler ve benzetimler calisir.
+
+
+2) DERLEME
+------------------------------------------------------------------
+Bu dosyanin bulundugu klasorde:
+
+  make                 -> build/amodem   (PortAudio ile)
+  make NOAUDIO=1       -> build/amodem   (ses destegi olmadan)
+  make test            -> birim ve uctan uca testleri derleyip calistirir
+                          (beklenen cikti: "219 test gecti, 0 basarisiz")
+
+
+3) VERI NUMUNESINI COZME (mikrofon gerektirmez)
+------------------------------------------------------------------
+veri_numunesi.wav, programin urettigi ve uzerine gurultu (Es/N0 = 12 dB)
+eklenmis 4 cercevelik bir yayindir. Icinde bir metin mesaji vardir.
+
+  mkdir -p cikti
+  ./build/amodem decode -i veri_numunesi.wav -o cikti
+
+Program her cerceveyi, tahmini SNR'yi ve Hamming kodunun duzelttigi bit
+sayisini yazdirir; mesaji cikti/mesaj.txt dosyasina kaydedip ekrana basar.
+
+
+4) CANLI AKTARIM (hoparlor -> mikrofon)
+------------------------------------------------------------------
+Sesi orta seviyeye acin. Iki bilgisayar (0,5-1 m arayla) ya da ayni
+bilgisayarda iki ayri terminal kullanilabilir.
+
+  Alici   : ./build/amodem recv -o ~/Desktop
+  Gonderen: ./build/amodem send -m "Merhaba"
+            ./build/amodem send -i dosya.txt
+
+macOS ilk calistirmada terminal icin mikrofon izni ister; izin verin.
+Alici, dosya tamamlaninca kaydeder ve bir sure daha dinleyip kapanir.
+Ses aygitlarini listelemek icin: ./build/amodem devices
+
+
+5) DIGER KOMUTLAR
+------------------------------------------------------------------
+  ./build/amodem encode -i DOSYA -o yayin.wav [--esn0 dB]   dosyayi sese cevirir
+  ./build/amodem decode -i kayit.wav -o DIZIN               sesten dosyayi cikarir
+  ./build/amodem listen                                     cerceveleri izler (ACK yok)
+  ./build/amodem bench ber|fer|arq|echo -o sonuc.csv        benzetim deneyleri
+
+Modem secenekleri (gonderen ve alicida AYNI olmalidir):
+  -M 2|4|16      ton sayisi (varsayilan 4)
+  -b BAUD        sembol hizi (varsayilan 100)
+  -f HZ, -s HZ   ilk ton frekansi ve ton araligi (varsayilan 1500 / 200)
+  --nofec        Hamming(8,4) kodlamayi kapatir
+  -v 0..1        ses seviyesi (varsayilan 0.6)
+
+Yankili bir ortamda aktarim basarisiz olursa iki tarafta da tonlari
+kaydirmak yardimci olabilir:  -f 1600
+
+Tum secenekler icin: ./build/amodem --help
+
+
+6) KLASOR YAPISI
+------------------------------------------------------------------
+  rapor.pdf              proje raporu
+  veri_numunesi.wav      ornek veri (bkz. 3)
+  Makefile
+  src/                   kaynak kodlar
+     main.c              komut satiri, canli ARQ suruculeri
+     modem.c             CPFSK modulator, Goertzel, cok fazli demodulator
+     frame.c             cerceve kodlama/cozme
+     fec.c, crc.c        Hamming(8,4) + serpistirici, CRC-8 / CRC-32
+     arq.c               Durdur-ve-Bekle ARQ durum makineleri
+     audio.c, wav.c      PortAudio ve WAV dosya erisimi
+     channel.c, bench.c  kanal benzeticisi ve deneyler
+     config.c            modem parametreleri
+  tests/test_amodem.c    birim ve uctan uca testler
